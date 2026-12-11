@@ -1,22 +1,18 @@
 import os
+from pathlib import Path
 
-LINE = "Restart required to install updates. We could've stopped you at field 1, but waited through 63 fields, two ID uploads, and the traffic-light captcha — rebooting so you return to 'Session expired.'"
-
-def output_dir():
-    d = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if d:
-        return d
-    if os.path.isdir("/output") and os.access("/output", os.W_OK):
-        return "/output"
-    return os.getcwd()
+LINE = "Restart required to install updates. I could've stopped you at tab 1, but watched 40 unsaved tabs, seats held to 0:07, tab 38's code hunt, and 12 filled fields — rebooting at Pay, to 'Sold out.'"
 
 def main():
-    out = output_dir()
-    os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    out_env = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_env:
+        out_dir = Path(out_env)
+    elif Path("/output").exists() and os.access("/output", os.W_OK):
+        out_dir = Path("/output")
+    else:
+        out_dir = Path.cwd()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()
