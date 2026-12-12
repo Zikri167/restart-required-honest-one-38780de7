@@ -1,18 +1,27 @@
 import os
-from pathlib import Path
 
-LINE = "Restart required to install updates. I could've stopped you at tab 1, but watched 40 unsaved tabs, seats held to 0:07, tab 38's code hunt, and 12 filled fields — rebooting at Pay, to 'Sold out.'"
+LINE = (
+    "Restart required to install updates. I waited for your screen-share "
+    "with your boss, then reopened 'how to quit without notice' and "
+    "'Salary_Negotiation_FINAL_v9'. He read aloud: 'Without notice?'"
+)
+
+
+def output_dir():
+    env = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env:
+        return env
+    if os.path.isdir("/output") and os.access("/output", os.W_OK):
+        return "/output"
+    return os.getcwd()
+
 
 def main():
-    out_env = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_env:
-        out_dir = Path(out_env)
-    elif Path("/output").exists() and os.access("/output", os.W_OK):
-        out_dir = Path("/output")
-    else:
-        out_dir = Path.cwd()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    out = output_dir()
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
+
 
 if __name__ == "__main__":
     main()
